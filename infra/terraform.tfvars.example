@@ -1,0 +1,4 @@
+aws_region        = "us-east-1"
+project_name      = "docspace-backend"
+github_repository = "your-github-username/your-backend-repo"
+frontend_url      = "https://your-frontend-app-runner-url"
