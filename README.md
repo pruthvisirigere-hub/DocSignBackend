@@ -70,3 +70,4 @@ Scoped down for this project's size:
 - No Celery/Redis/Channels — file parsing is synchronous (fast, single small file).
 - No S3/django-storages — local `media/` only.
 - No Docker/k8s/CI — not needed to run/grade this locally.
+# DocSignBackend
