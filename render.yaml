@@ -9,8 +9,8 @@
 # cross-site login between the two onrender.com subdomains will not persist.
 #
 # URL note: env vars below assume the service names docspace-backend /
-# docspace-frontend are available, giving https://docspace-backend.onrender.com
-# and https://docspace-frontend.onrender.com. Blueprint env vars cannot compose
+# docspace-frontend are available, giving https://docspace-backend-nnto.onrender.com
+# and https://docspace-frontend-9ziq.onrender.com. Blueprint env vars cannot compose
 # "https://" + a service host, so these are written literally. If Render appends
 # a suffix to either name (name already taken), update NEXT_PUBLIC_API_URL on the
 # frontend and CORS_ALLOWED_ORIGINS on the backend to the real URLs, then redeploy
@@ -46,7 +46,7 @@ services:
       - key: EMAIL_BACKEND
         value: django.core.mail.backends.console.EmailBackend
       - key: CORS_ALLOWED_ORIGINS
-        value: https://docspace-frontend.onrender.com
+        value: https://docspace-frontend-9ziq.onrender.com
       # Frontend/backend are different *.onrender.com subdomains = cross-site,
       # so auth cookies need SameSite=None + Secure or login won't persist.
       - key: AUTH_COOKIE_SAMESITE
@@ -87,4 +87,4 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: NEXT_PUBLIC_API_URL
-        value: https://docspace-backend.onrender.com
+        value: https://docspace-backend-nnto.onrender.com
