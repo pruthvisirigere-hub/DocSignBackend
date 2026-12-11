@@ -36,11 +36,13 @@ def set_auth_cookies(response, user):
     cfg = settings.SIMPLE_JWT
     response.set_cookie(
         cfg["AUTH_COOKIE"], str(access), httponly=cfg["AUTH_COOKIE_HTTP_ONLY"],
-        samesite=cfg["AUTH_COOKIE_SAMESITE"], max_age=int(cfg["ACCESS_TOKEN_LIFETIME"].total_seconds()),
+        samesite=cfg["AUTH_COOKIE_SAMESITE"], secure=cfg.get("AUTH_COOKIE_SECURE", False),
+        max_age=int(cfg["ACCESS_TOKEN_LIFETIME"].total_seconds()),
     )
     response.set_cookie(
         cfg["AUTH_COOKIE_REFRESH"], str(refresh), httponly=cfg["AUTH_COOKIE_HTTP_ONLY"],
-        samesite=cfg["AUTH_COOKIE_SAMESITE"], max_age=int(cfg["REFRESH_TOKEN_LIFETIME"].total_seconds()),
+        samesite=cfg["AUTH_COOKIE_SAMESITE"], secure=cfg.get("AUTH_COOKIE_SECURE", False),
+        max_age=int(cfg["REFRESH_TOKEN_LIFETIME"].total_seconds()),
     )
     return response
 

@@ -32,7 +32,8 @@ class accountsRefreshAPIView(APIView):
         response = Response({"detail": "Refreshed."})
         cfg = settings.SIMPLE_JWT
         response.set_cookie(
-            cfg["AUTH_COOKIE"], str(access), httponly=True, samesite=cfg["AUTH_COOKIE_SAMESITE"]
+            cfg["AUTH_COOKIE"], str(access), httponly=True, samesite=cfg["AUTH_COOKIE_SAMESITE"],
+            secure=cfg.get("AUTH_COOKIE_SECURE", False),
         )
         return response
 
