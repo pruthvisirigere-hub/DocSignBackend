@@ -32,7 +32,7 @@ services:
     repo: https://github.com/pruthvisirigere-hub/DocSignBackend
     branch: main
     buildCommand: pip install -r requirements.txt
-    startCommand: python manage.py migrate --noinput && python manage.py collectstatic --noinput && gunicorn docspace_core.wsgi:application --bind 0.0.0.0:$PORT --workers 2
+    startCommand: python manage.py migrate --noinput && python manage.py seed_demo && python manage.py collectstatic --noinput && gunicorn docspace_core.wsgi:application --bind 0.0.0.0:$PORT --workers 2
     healthCheckPath: /healthz/
     envVars:
       - key: PYTHON_VERSION
